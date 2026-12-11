@@ -6,9 +6,7 @@ import 'package:notice_101/features/notices/domain/notice_failure.dart';
 import 'package:notice_101/features/notices/domain/notice_repository.dart';
 
 class NoticeRepositoryImpl implements NoticeRepository {
-  NoticeRepositoryImpl({required Dio dio, required ReadStateStore store})
-    : _dio = dio,
-      _store = store;
+  NoticeRepositoryImpl({required this._dio, required this._store});
 
   final Dio _dio;
   final ReadStateStore _store;
