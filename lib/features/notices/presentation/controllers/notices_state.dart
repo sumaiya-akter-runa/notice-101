@@ -1,0 +1,24 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:notice_101/features/notices/domain/notice.dart';
+
+part 'notices_state.freezed.dart';
+
+enum NoticeFilter { all, unread }
+
+@freezed
+abstract class NoticesState with _$NoticesState {
+  const NoticesState._();
+
+  const factory NoticesState({
+    required List<Notice> notices,
+    @Default(NoticeFilter.all) NoticeFilter filter,
+    @Default(<String>{}) Set<String> pendingIds,
+    @Default(<String>{}) Set<String> expandedIds,
+  }) = _NoticesState;
+
+  int get unreadCount => notices.where((n) => !n.isRead).length;
+
+  List<Notice> get visible => filter == NoticeFilter.unread
+      ? notices.where((n) => !n.isRead).toList()
+      : notices;
+}

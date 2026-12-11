@@ -1,0 +1,107 @@
+import 'package:notice_101/features/notices/domain/notice.dart';
+import 'package:notice_101/features/notices/domain/notice_repository_provider.dart';
+import 'package:notice_101/features/notices/presentation/controllers/notices_state.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'notices_controller.g.dart';
+
+/// One-shot events the screen listens to (for the snackbar).
+class SaveFailedEvent {
+  const SaveFailedEvent({required this.retry});
+
+  final Future<void> Function() retry;
+}
+
+@Riverpod(keepAlive: true, retry: _noRetry)
+class NoticesController extends _$NoticesController {
+  @override
+  Future<NoticesState> build() async {
+    final repo = ref.watch(noticeRepositoryProvider);
+    final notices = await repo.fetchNotices();
+    return NoticesState(notices: notices);
+  }
+
+  /// Pull to refresh and the Retry button both call this.
+  Future<void> reload() async {
+    final previous = state.value;
+    final repo = ref.read(noticeRepositoryProvider);
+    try {
+      final notices = await repo.fetchNotices();
+      state = AsyncData(
+        (previous ?? const NoticesState(notices: [])).copyWith(
+          notices: notices,
+          pendingIds: const {},
+        ),
+      );
+    } catch (error, stack) {
+      // Keep showing old data on refresh failure; show error only if none.
+      if (previous == null) state = AsyncError(error, stack);
+      rethrow;
+    }
+  }
+
+  void setFilter(NoticeFilter filter) {
+    final current = state.value;
+    if (current == null) return;
+    state = AsyncData(current.copyWith(filter: filter));
+  }
+
+  void toggleExpanded(String id) {
+    final current = state.value;
+    if (current == null) return;
+    final next = {...current.expandedIds};
+    if (!next.remove(id)) next.add(id);
+    state = AsyncData(current.copyWith(expandedIds: next));
+  }
+
+  /// Optimistic: flip to read now, save in the background, roll back on failure.
+  /// Returns false if the save failed, so the screen can show the snackbar.
+  Future<bool> markAsRead(String id) async {
+    final current = state.value;
+    if (current == null) return true;
+
+    final target = current.notices.where((n) => n.id == id).firstOrNull;
+    if (target == null || target.isRead) return true;
+    if (current.pendingIds.contains(id)) return true; // double-tap guard
+
+    state = AsyncData(
+      current.copyWith(
+        notices: _setRead(current.notices, {id}, true),
+        pendingIds: {...current.pendingIds, id},
+      ),
+    );
+
+    try {
+      await ref.read(noticeRepositoryProvider).markAsRead(id);
+      _finish({id});
+      return true;
+    } catch (_) {
+      final now = state.value;
+      if (now != null) {
+        state = AsyncData(
+          now.copyWith(
+            notices: _setRead(now.notices, {id}, false),
+            pendingIds: {...now.pendingIds}..remove(id),
+          ),
+        );
+      }
+      return false;
+    }
+  }
+
+  void _finish(Set<String> ids) {
+    final now = state.value;
+    if (now == null) return;
+    state = AsyncData(
+      now.copyWith(pendingIds: {...now.pendingIds}..removeAll(ids)),
+    );
+  }
+
+  List<Notice> _setRead(List<Notice> list, Set<String> ids, bool value) {
+    return [
+      for (final n in list) ids.contains(n.id) ? n.copyWith(isRead: value) : n,
+    ];
+  }
+}
+
+Duration? _noRetry(int retryCount, Object error) => null;
