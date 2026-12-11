@@ -1,0 +1,18 @@
+{
+  "notices": {
+    "title": "Notices",
+    "mark_all_read": "Mark all read",
+    "filter_all": "All",
+    "filter_unread": "Unread",
+    "badge_new": "New",
+    "empty_title": "No notices yet",
+    "empty_body": "New notices from your school show up here",
+    "caught_up_title": "You're all caught up",
+    "caught_up_body": "There are no unread notices right now",
+    "error_title": "Couldn't load notices",
+    "error_body": "Check your connection and try again.",
+    "retry": "Retry",
+    "save_failed": "Couldn't mark as read",
+    "language": "Language"
+  }
+}
