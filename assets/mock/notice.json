@@ -1,0 +1,126 @@
+{
+  "notices": [
+    {
+      "id": "n_001",
+      "category": "exams",
+      "title_en": "Exam routine published",
+      "title_bn": "পরীক্ষার রুটিন প্রকাশিত",
+      "body_en": "The Model Test 2 routine is out. Check dates and rooms before you plan your week.",
+      "body_bn": "মডেল টেস্ট ২-এর রুটিন প্রকাশিত হয়েছে। সপ্তাহের পরিকল্পনা করার আগে তারিখ ও কক্ষ দেখে নিন।",
+      "link": "https://example.com/exam-routine",
+      "hours_ago": 2,
+      "is_read": false
+    },
+    {
+      "id": "n_002",
+      "category": "classes",
+      "title_en": "New live class added",
+      "title_bn": "নতুন লাইভ ক্লাস যোগ হয়েছে",
+      "body_en": "A live Physics revision class is added for Saturday at 8 PM.",
+      "body_bn": "শনিবার রাত ৮টায় পদার্থবিজ্ঞানের একটি লাইভ রিভিশন ক্লাস যোগ করা হয়েছে।",
+      "hours_ago": 20,
+      "is_read": false
+    },
+    {
+      "id": "n_003",
+      "category": "exams",
+      "title_en": "Exam reminder",
+      "title_bn": "পরীক্ষার অনুস্মারক",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
+      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থাকুন।",
+      "hours_ago": 26,
+      "is_read": false
+    },
+    {
+      "id": "n_004",
+      "category": "classes",
+      "title_en": "Class rescheduled",
+      "title_bn": "ক্লাসের সময় পরিবর্তন",
+      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM.",
+      "body_bn": "আগামীকালের গণিত ক্লাস বিকাল ৪টার বদলে ৫টায় হবে।",
+      "hours_ago": 30,
+      "is_read": false
+    },
+    {
+      "id": "n_005",
+      "category": "general",
+      "title_en": "Fee reminder",
+      "title_bn": "ফি পরিশোধের অনুস্মারক",
+      "body_en": "Please pay this month's fee by Thursday to avoid a late charge.",
+      "body_bn": "দেরি ফি এড়াতে বৃহস্পতিবারের মধ্যে এই মাসের ফি পরিশোধ করুন।",
+      "hours_ago": 48,
+      "is_read": false
+    },
+    {
+      "id": "n_006",
+      "category": "classes",
+      "title_en": "Assignment deadline extended",
+      "title_bn": "অ্যাসাইনমেন্ট জমার সময় বাড়ানো হয়েছে",
+      "body_en": "The English assignment deadline is now Sunday, 11:59 PM.",
+      "body_bn": "ইংরেজি অ্যাসাইনমেন্ট জমার সময় বাড়িয়ে রবিবার রাত ১১টা ৫৯ মিনিট করা হয়েছে।",
+      "hours_ago": 52,
+      "is_read": false
+    },
+    {
+      "id": "n_007",
+      "category": "general",
+      "title_en": "Holiday notice",
+      "title_bn": "ছুটির বিজ্ঞপ্তি",
+      "body_en": "Classes will be off on Monday for the national holiday.",
+      "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাস বন্ধ থাকবে।",
+      "hours_ago": 72,
+      "is_read": true
+    },
+    {
+      "id": "n_008",
+      "category": "general",
+      "title_en": "App update available",
+      "title_bn": "অ্যাপের নতুন সংস্করণ এসেছে",
+      "body_en": "Update the app to get the latest fixes and features.",
+      "body_bn": "সর্বশেষ ফিক্স ও ফিচার পেতে অ্যাপ আপডেট করুন।",
+      "hours_ago": 96,
+      "is_read": true
+    },
+    {
+      "id": "n_009",
+      "category": "classes",
+      "title_en": "Live class recording available",
+      "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
+      "body_en": "Yesterday's English class recording is now available.",
+      "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে।",
+      "link": "https://example.com/recording",
+      "hours_ago": 120,
+      "is_read": true
+    },
+    {
+      "id": "n_010",
+      "category": "exams",
+      "title_en": "Result published",
+      "title_bn": "ফলাফল প্রকাশিত",
+      "body_en": "Your Model Test 1 result is now available in your profile.",
+      "body_bn": "মডেল টেস্ট ১-এর ফলাফল এখন আপনার প্রোফাইলে পাওয়া যাচ্ছে।",
+      "hours_ago": 144,
+      "is_read": true
+    },
+    {
+      "id": "n_011",
+      "category": "general",
+      "title_en": "Library hours changed",
+      "title_bn": "লাইব্রেরির সময় পরিবর্তন",
+      "body_en": "The library now closes at 6 PM on weekdays.",
+      "body_bn": "এখন থেকে কর্মদিবসে লাইব্রেরি বিকাল ৬টায় বন্ধ হবে।",
+      "hours_ago": 168,
+      "is_read": true
+    },
+    {
+      "id": "n_012",
+      "category": "classes",
+      "title_en": "Doubt-solving session",
+      "title_bn": "সমস্যা সমাধান সেশন",
+      "body_en": "A Chemistry doubt-solving session runs every Friday at 5 PM.",
+      "body_bn": "প্রতি শুক্রবার বিকাল ৫টায় রসায়নের সমস্যা সমাধান সেশন হবে।",
+      "hours_ago": 200,
+      "is_read": true
+    }
+  ]
+}
