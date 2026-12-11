@@ -5,6 +5,6 @@ abstract interface class NoticeRepository {
 
   Future<void> markAsRead(String id);
 
-  /// Returns how many notices were updated.
-  Future<int> markAllAsRead();
+  /// Marks the given ids as read. Returns how many were updated.
+  Future<int> markAllAsRead(List<String> unreadIds);
 }
