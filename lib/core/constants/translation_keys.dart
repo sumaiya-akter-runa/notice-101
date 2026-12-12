@@ -25,4 +25,5 @@ abstract final class TKeys {
   static const debugFailLoad = 'notices.debug_fail_load';
   static const debugFailSave = 'notices.debug_fail_save';
   static const allMarked = 'notices.all_marked';
+  static const loading = 'notices.loading';
 }

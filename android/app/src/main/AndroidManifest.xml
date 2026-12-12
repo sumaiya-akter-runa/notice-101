@@ -7,8 +7,7 @@
     </queries>
 
     <application
-        android:label="notice_101"
-        android:name="${applicationName}"
+        android:label="Notice 101"        android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"
