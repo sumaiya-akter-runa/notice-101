@@ -22,6 +22,8 @@
     "open_link": "লিংক খুলুন",
     "cat_exams": "পরীক্ষা",
     "cat_classes": "ক্লাস",
-    "cat_general": "সাধারণ"
+    "cat_general": "সাধারণ",
+    "debug_fail_load": "পরের লোড ব্যর্থ করুন",
+    "debug_fail_save": "পরের সেভ ব্যর্থ করুন"
   }
 }

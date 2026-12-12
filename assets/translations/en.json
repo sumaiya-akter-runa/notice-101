@@ -22,6 +22,8 @@
     "open_link": "Open link",
     "cat_exams": "Exams",
     "cat_classes": "Classes",
-    "cat_general": "General"
+    "cat_general": "General",
+    "debug_fail_load": "Fail next load",
+    "debug_fail_save": "Fail next save"
   }
 }

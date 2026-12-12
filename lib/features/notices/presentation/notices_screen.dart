@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:notice_101/core/constants/app_locales.dart';
 import 'package:notice_101/core/constants/translation_keys.dart';
+import 'package:notice_101/core/debug/debug_menu.dart';
 import 'package:notice_101/core/theme/app_spacing.dart';
 import 'package:notice_101/features/notices/presentation/controllers/notices_controller.dart';
 import 'package:notice_101/features/notices/presentation/widgets/notice_card.dart';
@@ -23,6 +24,7 @@ class NoticesScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(TKeys.title.tr()),
         actions: [
+          const DebugMenu(),
           TextButton(
             onPressed: () =>
                 context.setLocale(isBangla ? AppLocales.en : AppLocales.bn),
@@ -69,20 +71,52 @@ class NoticesScreen extends ConsumerWidget {
               separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
               itemBuilder: (context, index) {
                 final notice = state.visible[index];
-                final controller = ref.read(noticesControllerProvider.notifier);
                 return NoticeCard(
                   notice: notice,
                   languageCode: lang,
                   expanded: state.expandedIds.contains(notice.id),
-                  onTap: () {
-                    controller.toggleExpanded(notice.id);
-                    controller.markAsRead(notice.id);
-                  },
+                  onTap: () => _open(context, ref, notice.id),
                 );
               },
             ),
           );
         },
+      ),
+    );
+  }
+
+  Future<void> _open(BuildContext context, WidgetRef ref, String id) async {
+    final controller = ref.read(noticesControllerProvider.notifier);
+    controller.toggleExpanded(id);
+    final ok = await controller.markAsRead(id);
+    if (ok || !context.mounted) return;
+
+    final messenger = ScaffoldMessenger.of(context);
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(TKeys.saveFailed.tr()),
+          action: SnackBarAction(
+            label: TKeys.retry.tr(),
+            onPressed: () => _retry(context, ref, id),
+          ),
+        ),
+      );
+  }
+
+  Future<void> _retry(BuildContext context, WidgetRef ref, String id) async {
+    final ok = await ref
+        .read(noticesControllerProvider.notifier)
+        .markAsRead(id);
+    if (ok || !context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(TKeys.saveFailed.tr()),
+        action: SnackBarAction(
+          label: TKeys.retry.tr(),
+          onPressed: () => _retry(context, ref, id),
+        ),
       ),
     );
   }
