@@ -5,15 +5,10 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'notices_controller.g.dart';
 
-/// One-shot events the screen listens to (for the snackbar).
-class SaveFailedEvent {
-  const SaveFailedEvent({required this.retry});
-
-  final Future<void> Function() retry;
-}
-
 @Riverpod(keepAlive: true, retry: _noRetry)
 class NoticesController extends _$NoticesController {
+  bool _markingAll = false;
+
   @override
   Future<NoticesState> build() async {
     final repo = ref.watch(noticeRepositoryProvider);
@@ -86,6 +81,46 @@ class NoticesController extends _$NoticesController {
         );
       }
       return false;
+    }
+  }
+
+  /// Optimistic: everything flips to read now; the list is restored on failure.
+  Future<bool> markAllAsRead() async {
+    final current = state.value;
+    if (current == null || _markingAll) return true; // double-tap guard
+
+    final unreadIds = [
+      for (final n in current.notices)
+        if (!n.isRead) n.id,
+    ];
+    if (unreadIds.isEmpty) return true;
+
+    _markingAll = true;
+    final snapshot = current.notices; // saved for rollback
+    state = AsyncData(
+      current.copyWith(
+        notices: _setRead(current.notices, unreadIds.toSet(), true),
+        pendingIds: {...current.pendingIds, ...unreadIds},
+      ),
+    );
+
+    try {
+      await ref.read(noticeRepositoryProvider).markAllAsRead(unreadIds);
+      _finish(unreadIds.toSet());
+      return true;
+    } catch (_) {
+      final now = state.value;
+      if (now != null) {
+        state = AsyncData(
+          now.copyWith(
+            notices: snapshot,
+            pendingIds: {...now.pendingIds}..removeAll(unreadIds),
+          ),
+        );
+      }
+      return false;
+    } finally {
+      _markingAll = false;
     }
   }
 

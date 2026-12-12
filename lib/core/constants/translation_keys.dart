@@ -24,4 +24,5 @@ abstract final class TKeys {
   static const catGeneral = 'notices.cat_general';
   static const debugFailLoad = 'notices.debug_fail_load';
   static const debugFailSave = 'notices.debug_fail_save';
+  static const allMarked = 'notices.all_marked';
 }

@@ -24,6 +24,7 @@
     "cat_classes": "Classes",
     "cat_general": "General",
     "debug_fail_load": "Fail next load",
-    "debug_fail_save": "Fail next save"
+    "debug_fail_save": "Fail next save",
+    "all_marked": "All notices marked as read"
   }
 }

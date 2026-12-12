@@ -24,6 +24,7 @@
     "cat_classes": "ক্লাস",
     "cat_general": "সাধারণ",
     "debug_fail_load": "পরের লোড ব্যর্থ করুন",
-    "debug_fail_save": "পরের সেভ ব্যর্থ করুন"
+    "debug_fail_save": "পরের সেভ ব্যর্থ করুন",
+    "all_marked": "সব নোটিশ পড়া হয়েছে"
   }
 }
