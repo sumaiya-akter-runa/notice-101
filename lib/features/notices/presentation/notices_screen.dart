@@ -6,6 +6,8 @@ import 'package:notice_101/core/constants/translation_keys.dart';
 import 'package:notice_101/core/theme/app_spacing.dart';
 import 'package:notice_101/features/notices/presentation/controllers/notices_controller.dart';
 import 'package:notice_101/features/notices/presentation/widgets/notice_card.dart';
+import 'package:notice_101/features/notices/presentation/widgets/notices_skeleton.dart';
+import 'package:notice_101/features/notices/presentation/widgets/state_message.dart';
 
 class NoticesScreen extends ConsumerWidget {
   const NoticesScreen({super.key});
@@ -15,6 +17,7 @@ class NoticesScreen extends ConsumerWidget {
     final isBangla = context.locale == AppLocales.bn;
     final lang = context.locale.languageCode;
     final async = ref.watch(noticesControllerProvider);
+    final scheme = Theme.of(context).colorScheme;
 
     return Scaffold(
       appBar: AppBar(
@@ -28,27 +31,67 @@ class NoticesScreen extends ConsumerWidget {
         ],
       ),
       body: async.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text(TKeys.errorTitle.tr())),
-        data: (state) => ListView.separated(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          itemCount: state.visible.length,
-          separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
-          itemBuilder: (context, index) {
-            final notice = state.visible[index];
-            final controller = ref.read(noticesControllerProvider.notifier);
-            return NoticeCard(
-              notice: notice,
-              languageCode: lang,
-              expanded: state.expandedIds.contains(notice.id),
-              onTap: () {
-                controller.toggleExpanded(notice.id);
-                controller.markAsRead(notice.id);
-              },
-            );
-          },
+        loading: () => const NoticesSkeleton(),
+        error: (e, _) => StateMessage(
+          icon: Icons.warning_amber_rounded,
+          iconColor: scheme.error,
+          iconBackground: scheme.error.withValues(alpha: 0.12),
+          title: TKeys.errorTitle.tr(),
+          body: TKeys.errorBody.tr(),
+          actionLabel: TKeys.retry.tr(),
+          onAction: () => ref.invalidate(noticesControllerProvider),
         ),
+        data: (state) {
+          if (state.notices.isEmpty) {
+            return RefreshIndicator(
+              onRefresh: () => _refresh(ref),
+              child: LayoutBuilder(
+                builder: (context, constraints) => SingleChildScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  child: SizedBox(
+                    height: constraints.maxHeight,
+                    child: StateMessage(
+                      icon: Icons.campaign_outlined,
+                      title: TKeys.emptyTitle.tr(),
+                      body: TKeys.emptyBody.tr(),
+                    ),
+                  ),
+                ),
+              ),
+            );
+          }
+          return RefreshIndicator(
+            onRefresh: () => _refresh(ref),
+            child: ListView.separated(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              itemCount: state.visible.length,
+              separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
+              itemBuilder: (context, index) {
+                final notice = state.visible[index];
+                final controller = ref.read(noticesControllerProvider.notifier);
+                return NoticeCard(
+                  notice: notice,
+                  languageCode: lang,
+                  expanded: state.expandedIds.contains(notice.id),
+                  onTap: () {
+                    controller.toggleExpanded(notice.id);
+                    controller.markAsRead(notice.id);
+                  },
+                );
+              },
+            ),
+          );
+        },
       ),
     );
+  }
+
+  Future<void> _refresh(WidgetRef ref) async {
+    try {
+      await ref.read(noticesControllerProvider.notifier).reload();
+    } catch (_) {
+      // Old data stays on screen; a failed refresh must not show a raw error.
+    }
   }
 }
