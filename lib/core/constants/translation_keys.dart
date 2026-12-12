@@ -26,4 +26,11 @@ abstract final class TKeys {
   static const debugFailSave = 'notices.debug_fail_save';
   static const allMarked = 'notices.all_marked';
   static const loading = 'notices.loading';
+  static const settings = 'notices.settings';
+  static const theme = 'notices.theme';
+  static const themeSystem = 'notices.theme_system';
+  static const themeLight = 'notices.theme_light';
+  static const themeDark = 'notices.theme_dark';
+  static const langEn = 'notices.lang_en';
+  static const langBn = 'notices.lang_bn';
 }

@@ -1,22 +1,25 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:notice_101/core/constants/translation_keys.dart';
 import 'package:notice_101/core/router/app_router.dart';
 import 'package:notice_101/core/theme/app_theme.dart';
+import 'package:notice_101/core/theme/theme_mode_controller.dart';
 
-class NoticeApp extends StatelessWidget {
+class NoticeApp extends ConsumerWidget {
   const NoticeApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp.router(
+      debugShowCheckedModeBanner: false,
       onGenerateTitle: (_) => TKeys.title.tr(),
       localizationsDelegates: context.localizationDelegates,
       supportedLocales: context.supportedLocales,
       locale: context.locale,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
+      themeMode: ref.watch(themeModeControllerProvider),
       routerConfig: AppRouter.router,
     );
   }

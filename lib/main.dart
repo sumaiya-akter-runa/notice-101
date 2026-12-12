@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:notice_101/app.dart';
 import 'package:notice_101/core/constants/app_locales.dart';
+import 'package:notice_101/core/theme/theme_mode_controller.dart';
 import 'package:notice_101/features/notices/data/local/read_state_store.dart';
 import 'package:notice_101/features/notices/data/mock/mock_notice_adapter.dart';
 import 'package:notice_101/features/notices/data/notice_repository_impl.dart';
@@ -26,7 +27,10 @@ Future<void> main() async {
 
   runApp(
     ProviderScope(
-      overrides: [noticeRepositoryProvider.overrideWithValue(repository)],
+      overrides: [
+        noticeRepositoryProvider.overrideWithValue(repository),
+        sharedPreferencesProvider.overrideWithValue(prefs),
+      ],
       child: EasyLocalization(
         supportedLocales: AppLocales.supported,
         path: AppLocales.path,

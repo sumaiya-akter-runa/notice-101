@@ -26,6 +26,13 @@
     "debug_fail_load": "Fail next load",
     "debug_fail_save": "Fail next save",
     "all_marked": "All notices marked as read",
-    "loading": "Loading notices"
+    "loading": "Loading notices",
+    "settings": "Settings",
+    "theme": "Theme",
+    "theme_system": "System",
+    "theme_light": "Light",
+    "theme_dark": "Dark",
+    "lang_en": "English",
+    "lang_bn": "বাংলা"
   }
 }
