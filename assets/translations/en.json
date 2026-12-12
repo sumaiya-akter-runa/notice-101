@@ -13,6 +13,15 @@
     "error_body": "Check your connection and try again.",
     "retry": "Retry",
     "save_failed": "Couldn't mark as read",
-    "language": "Language"
+    "language": "Language",
+    "time_min_ago": "{} min ago",
+    "time_hour_ago": "{} h ago",
+    "time_yesterday": "Yesterday",
+    "tap_to_expand": "Show more",
+    "tap_to_collapse": "Show less",
+    "open_link": "Open link",
+    "cat_exams": "Exams",
+    "cat_classes": "Classes",
+    "cat_general": "General"
   }
 }

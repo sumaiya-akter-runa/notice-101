@@ -13,6 +13,15 @@
     "error_body": "ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
     "retry": "আবার চেষ্টা করুন",
     "save_failed": "পড়া হয়েছে হিসেবে সেভ করা যায়নি",
-    "language": "ভাষা"
+    "language": "ভাষা",
+    "time_min_ago": "{} মিনিট আগে",
+    "time_hour_ago": "{} ঘণ্টা আগে",
+    "time_yesterday": "গতকাল",
+    "tap_to_expand": "আরও দেখুন",
+    "tap_to_collapse": "কম দেখুন",
+    "open_link": "লিংক খুলুন",
+    "cat_exams": "পরীক্ষা",
+    "cat_classes": "ক্লাস",
+    "cat_general": "সাধারণ"
   }
 }

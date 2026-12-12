@@ -13,4 +13,13 @@ abstract final class TKeys {
   static const retry = 'notices.retry';
   static const saveFailed = 'notices.save_failed';
   static const language = 'notices.language';
+  static const timeMinAgo = 'notices.time_min_ago';
+  static const timeHourAgo = 'notices.time_hour_ago';
+  static const timeYesterday = 'notices.time_yesterday';
+  static const tapToExpand = 'notices.tap_to_expand';
+  static const tapToCollapse = 'notices.tap_to_collapse';
+  static const openLink = 'notices.open_link';
+  static const catExams = 'notices.cat_exams';
+  static const catClasses = 'notices.cat_classes';
+  static const catGeneral = 'notices.cat_general';
 }
