@@ -33,7 +33,7 @@ final class NoticesControllerProvider
   NoticesController create() => NoticesController();
 }
 
-String _$noticesControllerHash() => r'f15dc34cd992c8b4e3042329cd2ed5d5b0655aa0';
+String _$noticesControllerHash() => r'7674a4aac7c83b650101cae80be3a99de5f8b7e0';
 
 abstract class _$NoticesController extends $AsyncNotifier<NoticesState> {
   FutureOr<NoticesState> build();

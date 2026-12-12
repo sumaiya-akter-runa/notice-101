@@ -1,4 +1,5 @@
 import 'package:notice_101/features/notices/domain/notice.dart';
+import 'package:notice_101/features/notices/domain/notice_category.dart';
 import 'package:notice_101/features/notices/domain/notice_repository_provider.dart';
 import 'package:notice_101/features/notices/presentation/controllers/notices_state.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -39,6 +40,17 @@ class NoticesController extends _$NoticesController {
     final current = state.value;
     if (current == null) return;
     state = AsyncData(current.copyWith(filter: filter));
+  }
+
+  /// Tapping the selected category again clears it.
+  void setCategory(NoticeCategory category) {
+    final current = state.value;
+    if (current == null) return;
+    state = AsyncData(
+      current.copyWith(
+        category: current.category == category ? null : category,
+      ),
+    );
   }
 
   void toggleExpanded(String id) {

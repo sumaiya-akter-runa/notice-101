@@ -3,19 +3,30 @@ import 'package:flutter/material.dart';
 import 'package:notice_101/core/constants/translation_keys.dart';
 import 'package:notice_101/core/theme/app_motion.dart';
 import 'package:notice_101/core/theme/app_spacing.dart';
+import 'package:notice_101/features/notices/domain/notice_category.dart';
 import 'package:notice_101/features/notices/presentation/controllers/notices_state.dart';
 
 class FilterBar extends StatelessWidget {
   const FilterBar({
     required this.filter,
+    required this.category,
     required this.unreadCount,
-    required this.onChanged,
+    required this.onFilterChanged,
+    required this.onCategoryChanged,
     super.key,
   });
 
   final NoticeFilter filter;
+  final NoticeCategory? category;
   final int unreadCount;
-  final ValueChanged<NoticeFilter> onChanged;
+  final ValueChanged<NoticeFilter> onFilterChanged;
+  final ValueChanged<NoticeCategory> onCategoryChanged;
+
+  String _label(NoticeCategory c) => switch (c) {
+    NoticeCategory.exams => TKeys.catExams.tr(),
+    NoticeCategory.classes => TKeys.catClasses.tr(),
+    NoticeCategory.general => TKeys.catGeneral.tr(),
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +44,7 @@ class FilterBar extends StatelessWidget {
           ChoiceChip(
             label: Text(TKeys.filterAll.tr()),
             selected: filter == NoticeFilter.all,
-            onSelected: (_) => onChanged(NoticeFilter.all),
+            onSelected: (_) => onFilterChanged(NoticeFilter.all),
           ),
           ChoiceChip(
             label: Row(
@@ -41,7 +52,6 @@ class FilterBar extends StatelessWidget {
               children: [
                 Text(TKeys.filterUnread.tr()),
                 const SizedBox(width: AppSpacing.xs),
-                // Count animates when it changes.
                 AnimatedSwitcher(
                   duration: duration,
                   transitionBuilder: (child, animation) =>
@@ -55,8 +65,14 @@ class FilterBar extends StatelessWidget {
               ],
             ),
             selected: filter == NoticeFilter.unread,
-            onSelected: (_) => onChanged(NoticeFilter.unread),
+            onSelected: (_) => onFilterChanged(NoticeFilter.unread),
           ),
+          for (final c in NoticeCategory.values)
+            ChoiceChip(
+              label: Text(_label(c)),
+              selected: category == c,
+              onSelected: (_) => onCategoryChanged(c),
+            ),
         ],
       ),
     );

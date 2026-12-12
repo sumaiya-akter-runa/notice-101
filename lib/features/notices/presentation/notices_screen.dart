@@ -61,14 +61,15 @@ class NoticesScreen extends ConsumerWidget {
               ),
             );
           }
+          final controller = ref.read(noticesControllerProvider.notifier);
           return Column(
             children: [
               FilterBar(
                 filter: state.filter,
+                category: state.category,
                 unreadCount: state.unreadCount,
-                onChanged: ref
-                    .read(noticesControllerProvider.notifier)
-                    .setFilter,
+                onFilterChanged: controller.setFilter,
+                onCategoryChanged: controller.setCategory,
               ),
               Expanded(
                 child: state.visible.isEmpty

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$NoticesState {
 
- List<Notice> get notices; NoticeFilter get filter; Set<String> get pendingIds; Set<String> get expandedIds;
+ List<Notice> get notices; NoticeFilter get filter; NoticeCategory? get category; Set<String> get pendingIds; Set<String> get expandedIds;
 /// Create a copy of NoticesState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -26,16 +26,16 @@ $NoticesStateCopyWith<NoticesState> get copyWith => _$NoticesStateCopyWithImpl<N
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NoticesState&&const DeepCollectionEquality().equals(other.notices, notices)&&(identical(other.filter, filter) || other.filter == filter)&&const DeepCollectionEquality().equals(other.pendingIds, pendingIds)&&const DeepCollectionEquality().equals(other.expandedIds, expandedIds));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NoticesState&&const DeepCollectionEquality().equals(other.notices, notices)&&(identical(other.filter, filter) || other.filter == filter)&&(identical(other.category, category) || other.category == category)&&const DeepCollectionEquality().equals(other.pendingIds, pendingIds)&&const DeepCollectionEquality().equals(other.expandedIds, expandedIds));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(notices),filter,const DeepCollectionEquality().hash(pendingIds),const DeepCollectionEquality().hash(expandedIds));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(notices),filter,category,const DeepCollectionEquality().hash(pendingIds),const DeepCollectionEquality().hash(expandedIds));
 
 @override
 String toString() {
-  return 'NoticesState(notices: $notices, filter: $filter, pendingIds: $pendingIds, expandedIds: $expandedIds)';
+  return 'NoticesState(notices: $notices, filter: $filter, category: $category, pendingIds: $pendingIds, expandedIds: $expandedIds)';
 }
 
 
@@ -46,7 +46,7 @@ abstract mixin class $NoticesStateCopyWith<$Res>  {
   factory $NoticesStateCopyWith(NoticesState value, $Res Function(NoticesState) _then) = _$NoticesStateCopyWithImpl;
 @useResult
 $Res call({
- List<Notice> notices, NoticeFilter filter, Set<String> pendingIds, Set<String> expandedIds
+ List<Notice> notices, NoticeFilter filter, NoticeCategory? category, Set<String> pendingIds, Set<String> expandedIds
 });
 
 
@@ -63,11 +63,12 @@ class _$NoticesStateCopyWithImpl<$Res>
 
 /// Create a copy of NoticesState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? notices = null,Object? filter = null,Object? pendingIds = null,Object? expandedIds = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? notices = null,Object? filter = null,Object? category = freezed,Object? pendingIds = null,Object? expandedIds = null,}) {
   return _then(NoticesState(
 notices: null == notices ? _self.notices : notices // ignore: cast_nullable_to_non_nullable
 as List<Notice>,filter: null == filter ? _self.filter : filter // ignore: cast_nullable_to_non_nullable
-as NoticeFilter,pendingIds: null == pendingIds ? _self.pendingIds : pendingIds // ignore: cast_nullable_to_non_nullable
+as NoticeFilter,category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as NoticeCategory?,pendingIds: null == pendingIds ? _self.pendingIds : pendingIds // ignore: cast_nullable_to_non_nullable
 as Set<String>,expandedIds: null == expandedIds ? _self.expandedIds : expandedIds // ignore: cast_nullable_to_non_nullable
 as Set<String>,
   ));
@@ -154,10 +155,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<Notice> notices,  NoticeFilter filter,  Set<String> pendingIds,  Set<String> expandedIds)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<Notice> notices,  NoticeFilter filter,  NoticeCategory? category,  Set<String> pendingIds,  Set<String> expandedIds)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _NoticesState() when $default != null:
-return $default(_that.notices,_that.filter,_that.pendingIds,_that.expandedIds);case _:
+return $default(_that.notices,_that.filter,_that.category,_that.pendingIds,_that.expandedIds);case _:
   return orElse();
 
 }
@@ -175,10 +176,10 @@ return $default(_that.notices,_that.filter,_that.pendingIds,_that.expandedIds);c
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<Notice> notices,  NoticeFilter filter,  Set<String> pendingIds,  Set<String> expandedIds)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<Notice> notices,  NoticeFilter filter,  NoticeCategory? category,  Set<String> pendingIds,  Set<String> expandedIds)  $default,) {final _that = this;
 switch (_that) {
 case _NoticesState():
-return $default(_that.notices,_that.filter,_that.pendingIds,_that.expandedIds);case _:
+return $default(_that.notices,_that.filter,_that.category,_that.pendingIds,_that.expandedIds);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -195,10 +196,10 @@ return $default(_that.notices,_that.filter,_that.pendingIds,_that.expandedIds);c
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<Notice> notices,  NoticeFilter filter,  Set<String> pendingIds,  Set<String> expandedIds)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<Notice> notices,  NoticeFilter filter,  NoticeCategory? category,  Set<String> pendingIds,  Set<String> expandedIds)?  $default,) {final _that = this;
 switch (_that) {
 case _NoticesState() when $default != null:
-return $default(_that.notices,_that.filter,_that.pendingIds,_that.expandedIds);case _:
+return $default(_that.notices,_that.filter,_that.category,_that.pendingIds,_that.expandedIds);case _:
   return null;
 
 }
@@ -210,7 +211,7 @@ return $default(_that.notices,_that.filter,_that.pendingIds,_that.expandedIds);c
 
 
 class _NoticesState extends NoticesState {
-  const _NoticesState({required  List<Notice> notices, this.filter = NoticeFilter.all,  Set<String> pendingIds = const <String>{},  Set<String> expandedIds = const <String>{}}): _notices = notices,_pendingIds = pendingIds,_expandedIds = expandedIds,super._();
+  const _NoticesState({required  List<Notice> notices, this.filter = NoticeFilter.all, this.category,  Set<String> pendingIds = const <String>{},  Set<String> expandedIds = const <String>{}}): _notices = notices,_pendingIds = pendingIds,_expandedIds = expandedIds,super._();
   
 
  final  List<Notice> _notices;
@@ -221,6 +222,7 @@ class _NoticesState extends NoticesState {
 }
 
 @override@JsonKey() final  NoticeFilter filter;
+@override final  NoticeCategory? category;
  final  Set<String> _pendingIds;
 @override@JsonKey() Set<String> get pendingIds {
   if (_pendingIds is EqualUnmodifiableSetView) return _pendingIds;
@@ -246,16 +248,16 @@ _$NoticesStateCopyWith<_NoticesState> get copyWith => __$NoticesStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NoticesState&&const DeepCollectionEquality().equals(other._notices, _notices)&&(identical(other.filter, filter) || other.filter == filter)&&const DeepCollectionEquality().equals(other._pendingIds, _pendingIds)&&const DeepCollectionEquality().equals(other._expandedIds, _expandedIds));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NoticesState&&const DeepCollectionEquality().equals(other._notices, _notices)&&(identical(other.filter, filter) || other.filter == filter)&&(identical(other.category, category) || other.category == category)&&const DeepCollectionEquality().equals(other._pendingIds, _pendingIds)&&const DeepCollectionEquality().equals(other._expandedIds, _expandedIds));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_notices),filter,const DeepCollectionEquality().hash(_pendingIds),const DeepCollectionEquality().hash(_expandedIds));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_notices),filter,category,const DeepCollectionEquality().hash(_pendingIds),const DeepCollectionEquality().hash(_expandedIds));
 
 @override
 String toString() {
-  return 'NoticesState(notices: $notices, filter: $filter, pendingIds: $pendingIds, expandedIds: $expandedIds)';
+  return 'NoticesState(notices: $notices, filter: $filter, category: $category, pendingIds: $pendingIds, expandedIds: $expandedIds)';
 }
 
 
@@ -266,7 +268,7 @@ abstract mixin class _$NoticesStateCopyWith<$Res> implements $NoticesStateCopyWi
   factory _$NoticesStateCopyWith(_NoticesState value, $Res Function(_NoticesState) _then) = __$NoticesStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<Notice> notices, NoticeFilter filter, Set<String> pendingIds, Set<String> expandedIds
+ List<Notice> notices, NoticeFilter filter, NoticeCategory? category, Set<String> pendingIds, Set<String> expandedIds
 });
 
 
@@ -283,11 +285,12 @@ class __$NoticesStateCopyWithImpl<$Res>
 
 /// Create a copy of NoticesState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? notices = null,Object? filter = null,Object? pendingIds = null,Object? expandedIds = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? notices = null,Object? filter = null,Object? category = freezed,Object? pendingIds = null,Object? expandedIds = null,}) {
   return _then(_NoticesState(
 notices: null == notices ? _self._notices : notices // ignore: cast_nullable_to_non_nullable
 as List<Notice>,filter: null == filter ? _self.filter : filter // ignore: cast_nullable_to_non_nullable
-as NoticeFilter,pendingIds: null == pendingIds ? _self._pendingIds : pendingIds // ignore: cast_nullable_to_non_nullable
+as NoticeFilter,category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as NoticeCategory?,pendingIds: null == pendingIds ? _self._pendingIds : pendingIds // ignore: cast_nullable_to_non_nullable
 as Set<String>,expandedIds: null == expandedIds ? _self._expandedIds : expandedIds // ignore: cast_nullable_to_non_nullable
 as Set<String>,
   ));

@@ -7,6 +7,7 @@ import 'package:notice_101/core/theme/app_spacing.dart';
 import 'package:notice_101/features/notices/domain/notice.dart';
 import 'package:notice_101/features/notices/presentation/widgets/category_icon.dart';
 import 'package:notice_101/features/notices/presentation/widgets/notice_time.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class NoticeCard extends StatelessWidget {
   const NoticeCard({
@@ -112,9 +113,34 @@ class NoticeCard extends StatelessWidget {
                                           padding: const EdgeInsets.only(
                                             top: AppSpacing.md,
                                           ),
-                                          child: Text(
-                                            notice.body(languageCode),
-                                            style: textTheme.bodyMedium,
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                notice.body(languageCode),
+                                                style: textTheme.bodyMedium,
+                                              ),
+                                              if (notice.hasLink) ...[
+                                                const SizedBox(
+                                                  height: AppSpacing.md,
+                                                ),
+                                                ActionChip(
+                                                  avatar: const Icon(
+                                                    Icons.attach_file,
+                                                    size: 18,
+                                                  ),
+                                                  label: Text(
+                                                    TKeys.openLink.tr(),
+                                                  ),
+                                                  onPressed: () => launchUrl(
+                                                    Uri.parse(notice.link!),
+                                                    mode: LaunchMode
+                                                        .externalApplication,
+                                                  ),
+                                                ),
+                                              ],
+                                            ],
                                           ),
                                         )
                                       : const SizedBox(width: double.infinity),

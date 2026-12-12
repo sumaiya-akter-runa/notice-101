@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:notice_101/features/notices/domain/notice.dart';
+import 'package:notice_101/features/notices/domain/notice_category.dart';
 
 part 'notices_state.freezed.dart';
 
@@ -12,13 +13,16 @@ abstract class NoticesState with _$NoticesState {
   const factory NoticesState({
     required List<Notice> notices,
     @Default(NoticeFilter.all) NoticeFilter filter,
+    NoticeCategory? category,
     @Default(<String>{}) Set<String> pendingIds,
     @Default(<String>{}) Set<String> expandedIds,
   }) = _NoticesState;
 
   int get unreadCount => notices.where((n) => !n.isRead).length;
 
-  List<Notice> get visible => filter == NoticeFilter.unread
-      ? notices.where((n) => !n.isRead).toList()
-      : notices;
+  List<Notice> get visible => notices.where((n) {
+    if (filter == NoticeFilter.unread && n.isRead) return false;
+    if (category != null && n.category != category) return false;
+    return true;
+  }).toList();
 }
