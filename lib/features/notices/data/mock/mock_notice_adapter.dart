@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io'; // NEW: needed to check the internet connection
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
@@ -8,9 +9,14 @@ import 'package:notice_101/features/notices/data/mock/mock_failures.dart';
 
 /// A fake server that plugs into Dio. Read flags live in memory here.
 class MockNoticeAdapter implements HttpClientAdapter {
-  MockNoticeAdapter({this.delay = kMockDelay});
+  // NEW: requireInternet parameter
+  MockNoticeAdapter({this.delay = kMockDelay, this.requireInternet = false});
 
   final Duration delay;
+
+  /// NEW: when true, the mock behaves like a real server: no internet, no answer.
+  final bool requireInternet;
+
   List<Map<String, dynamic>>? _notices;
 
   static final RegExp _readPath = RegExp(r'^/notices/([^/]+)/read$');
@@ -22,6 +28,11 @@ class MockNoticeAdapter implements HttpClientAdapter {
     Future<void>? cancelFuture,
   ) async {
     await Future<void>.delayed(delay);
+
+    // NEW: no internet means the "server" cannot be reached
+    if (requireInternet && !await _isOnline()) {
+      throw _connectionError(options);
+    }
 
     final method = options.method.toUpperCase();
     final path = options.path;
@@ -43,6 +54,18 @@ class MockNoticeAdapter implements HttpClientAdapter {
     }
 
     return _json({'error': 'not_found'}, 404);
+  }
+
+  // NEW: checks if the phone can reach the internet
+  Future<bool> _isOnline() async {
+    try {
+      final result = await InternetAddress.lookup(
+        'example.com',
+      ).timeout(const Duration(seconds: 3));
+      return result.isNotEmpty && result.first.rawAddress.isNotEmpty;
+    } catch (_) {
+      return false;
+    }
   }
 
   Future<ResponseBody> _getNotices(RequestOptions options) async {

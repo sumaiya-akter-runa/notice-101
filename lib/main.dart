@@ -17,8 +17,9 @@ Future<void> main() async {
   final prefs = await SharedPreferences.getInstance();
 
   // Swap this Dio (mock adapter) for a real one to go live.
+  // requireInternet: the mock fails like a real server when the phone is offline.
   final dio = Dio(BaseOptions(baseUrl: 'https://mock.local'))
-    ..httpClientAdapter = MockNoticeAdapter();
+    ..httpClientAdapter = MockNoticeAdapter(requireInternet: true); // NEW
 
   final repository = NoticeRepositoryImpl(
     dio: dio,
