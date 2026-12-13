@@ -57,134 +57,104 @@ class NoticeCard extends StatelessWidget {
           type: MaterialType.transparency,
           child: InkWell(
             onTap: onTap,
-            child: IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  // Signal 1: a bar on the left edge (shape, not just colour).
-                  AnimatedContainer(
+            child: Stack(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(AppSpacing.lg),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Opacity(
+                        opacity: unread ? 1 : 0.5,
+                        child: Container(
+                          padding: const EdgeInsets.all(AppSpacing.sm),
+                          decoration: BoxDecoration(
+                            color: colors.unreadSurface,
+                            borderRadius: BorderRadius.circular(AppRadius.sm),
+                          ),
+                          child: Icon(
+                            iconForCategory(notice.category),
+                            color: scheme.primary,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacing.md),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            AnimatedDefaultTextStyle(
+                              duration: duration,
+                              style: titleStyle,
+                              child: Text(notice.title(languageCode)),
+                            ),
+                            const SizedBox(height: AppSpacing.xs),
+                            Text(
+                              '$time · ${_categoryLabel()}',
+                              style: metaStyle,
+                            ),
+                            AnimatedSize(
+                              duration: duration,
+                              curve: AppMotion.curve,
+                              alignment: Alignment.topLeft,
+                              child: expanded
+                                  ? _Body(
+                                      notice: notice,
+                                      languageCode: languageCode,
+                                    )
+                                  : const SizedBox(width: double.infinity),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacing.sm),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          // Signal 2: a text badge, readable without colour.
+                          AnimatedSwitcher(
+                            duration: duration,
+                            child: unread
+                                ? Text(
+                                    TKeys.badgeNew.tr(),
+                                    key: const ValueKey('new'),
+                                    style: textTheme.labelLarge!.copyWith(
+                                      color: colors.accentText,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  )
+                                : const SizedBox(
+                                    key: ValueKey('read'),
+                                    height: 20,
+                                  ),
+                          ),
+                          AnimatedRotation(
+                            turns: expanded ? 0.5 : 0,
+                            duration: duration,
+                            child: Icon(
+                              Icons.expand_more,
+                              color: colors.mutedText,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                // Signal 1: a bar on the left edge (shape, not just colour).
+                // Drawn in a Stack so it never depends on the card's height,
+                // which keeps the expand animation free of overflow.
+                Positioned(
+                  left: 0,
+                  top: 0,
+                  bottom: 0,
+                  child: AnimatedContainer(
                     duration: duration,
                     width: unread ? 4 : 0,
                     color: scheme.primary,
                   ),
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.all(AppSpacing.lg),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Opacity(
-                            opacity: unread ? 1 : 0.5,
-                            child: Container(
-                              padding: const EdgeInsets.all(AppSpacing.sm),
-                              decoration: BoxDecoration(
-                                color: colors.unreadSurface,
-                                borderRadius: BorderRadius.circular(
-                                  AppRadius.sm,
-                                ),
-                              ),
-                              child: Icon(
-                                iconForCategory(notice.category),
-                                color: scheme.primary,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: AppSpacing.md),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                AnimatedDefaultTextStyle(
-                                  duration: duration,
-                                  style: titleStyle,
-                                  child: Text(notice.title(languageCode)),
-                                ),
-                                const SizedBox(height: AppSpacing.xs),
-                                Text(
-                                  '$time · ${_categoryLabel()}',
-                                  style: metaStyle,
-                                ),
-                                AnimatedSize(
-                                  duration: duration,
-                                  curve: AppMotion.curve,
-                                  alignment: Alignment.topLeft,
-                                  child: expanded
-                                      ? Padding(
-                                          padding: const EdgeInsets.only(
-                                            top: AppSpacing.md,
-                                          ),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                notice.body(languageCode),
-                                                style: textTheme.bodyMedium,
-                                              ),
-                                              if (notice.hasLink) ...[
-                                                const SizedBox(
-                                                  height: AppSpacing.md,
-                                                ),
-                                                ActionChip(
-                                                  avatar: const Icon(
-                                                    Icons.attach_file,
-                                                    size: 18,
-                                                  ),
-                                                  label: Text(
-                                                    TKeys.openLink.tr(),
-                                                  ),
-                                                  onPressed: () => launchUrl(
-                                                    Uri.parse(notice.link!),
-                                                    mode: LaunchMode
-                                                        .externalApplication,
-                                                  ),
-                                                ),
-                                              ],
-                                            ],
-                                          ),
-                                        )
-                                      : const SizedBox(width: double.infinity),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: AppSpacing.sm),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              // Signal 2: a text badge, readable without colour.
-                              AnimatedSwitcher(
-                                duration: duration,
-                                child: unread
-                                    ? Text(
-                                        TKeys.badgeNew.tr(),
-                                        key: const ValueKey('new'),
-                                        style: textTheme.labelLarge!.copyWith(
-                                          color: colors.accentText,
-                                          fontWeight: FontWeight.w700,
-                                        ),
-                                      )
-                                    : const SizedBox(
-                                        key: ValueKey('read'),
-                                        height: 20,
-                                      ),
-                              ),
-                              AnimatedRotation(
-                                turns: expanded ? 0.5 : 0,
-                                duration: duration,
-                                child: Icon(
-                                  Icons.expand_more,
-                                  color: colors.mutedText,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),
@@ -197,4 +167,37 @@ class NoticeCard extends StatelessWidget {
     'classes' => TKeys.catClasses.tr(),
     _ => TKeys.catGeneral.tr(),
   };
+}
+
+/// The expanded text and the optional attachment chip.
+class _Body extends StatelessWidget {
+  const _Body({required this.notice, required this.languageCode});
+
+  final Notice notice;
+  final String languageCode;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.md),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(notice.body(languageCode), style: textTheme.bodyMedium),
+          if (notice.hasLink) ...[
+            const SizedBox(height: AppSpacing.md),
+            ActionChip(
+              avatar: const Icon(Icons.attach_file, size: 18),
+              label: Text(TKeys.openLink.tr()),
+              onPressed: () => launchUrl(
+                Uri.parse(notice.link!),
+                mode: LaunchMode.externalApplication,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
 }

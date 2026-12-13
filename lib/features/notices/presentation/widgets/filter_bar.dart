@@ -38,42 +38,48 @@ class FilterBar extends StatelessWidget {
         AppSpacing.lg,
         0,
       ),
-      child: Wrap(
-        spacing: AppSpacing.sm,
-        children: [
-          ChoiceChip(
-            label: Text(TKeys.filterAll.tr()),
-            selected: filter == NoticeFilter.all,
-            onSelected: (_) => onFilterChanged(NoticeFilter.all),
-          ),
-          ChoiceChip(
-            label: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(TKeys.filterUnread.tr()),
-                const SizedBox(width: AppSpacing.xs),
-                AnimatedSwitcher(
-                  duration: duration,
-                  transitionBuilder: (child, animation) =>
-                      ScaleTransition(scale: animation, child: child),
-                  child: Text(
-                    '$unreadCount',
-                    key: ValueKey(unreadCount),
-                    style: const TextStyle(fontWeight: FontWeight.w700),
-                  ),
-                ),
-              ],
-            ),
-            selected: filter == NoticeFilter.unread,
-            onSelected: (_) => onFilterChanged(NoticeFilter.unread),
-          ),
-          for (final c in NoticeCategory.values)
+      // Full width, so the chips always start at the left edge (the same edge
+      // as the cards) in every language and whatever the unread count is.
+      child: SizedBox(
+        width: double.infinity,
+        child: Wrap(
+          alignment: WrapAlignment.start,
+          spacing: AppSpacing.sm,
+          children: [
             ChoiceChip(
-              label: Text(_label(c)),
-              selected: category == c,
-              onSelected: (_) => onCategoryChanged(c),
+              label: Text(TKeys.filterAll.tr()),
+              selected: filter == NoticeFilter.all,
+              onSelected: (_) => onFilterChanged(NoticeFilter.all),
             ),
-        ],
+            ChoiceChip(
+              label: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(TKeys.filterUnread.tr()),
+                  const SizedBox(width: AppSpacing.xs),
+                  AnimatedSwitcher(
+                    duration: duration,
+                    transitionBuilder: (child, animation) =>
+                        ScaleTransition(scale: animation, child: child),
+                    child: Text(
+                      '$unreadCount',
+                      key: ValueKey(unreadCount),
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                ],
+              ),
+              selected: filter == NoticeFilter.unread,
+              onSelected: (_) => onFilterChanged(NoticeFilter.unread),
+            ),
+            for (final c in NoticeCategory.values)
+              ChoiceChip(
+                label: Text(_label(c)),
+                selected: category == c,
+                onSelected: (_) => onCategoryChanged(c),
+              ),
+          ],
+        ),
       ),
     );
   }
