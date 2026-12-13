@@ -7,7 +7,7 @@
       "title_bn": "পরীক্ষার রুটিন প্রকাশিত",
       "body_en": "The Model Test 2 routine is out. Check dates and rooms before you plan your week.",
       "body_bn": "মডেল টেস্ট ২-এর রুটিন প্রকাশিত হয়েছে। সপ্তাহের পরিকল্পনা করার আগে তারিখ ও কক্ষ দেখে নিন।",
-      "link": "https://example.com/exam-routine",
+      "link": "https://en.wikipedia.org/wiki/Timetable",
       "hours_ago": 2,
       "is_read": false
     },
@@ -88,7 +88,7 @@
       "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
       "body_en": "Yesterday's English class recording is now available.",
       "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে।",
-      "link": "https://example.com/recording",
+      "link": "https://en.wikipedia.org/wiki/Educational_technology",
       "hours_ago": 120,
       "is_read": true
     },
