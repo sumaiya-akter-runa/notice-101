@@ -20,7 +20,8 @@ Mock data only. No real API keys.
 [Mock API](#mock-api-contract) · [UX details](#ux-details) ·
 [Design decisions](#design-decisions) · [Testing](#testing) ·
 [Integration](#integrating-into-an-existing-app) ·
-[Not done](#not-done) · [AI usage](#ai-usage)
+[Not done](#not-done) · [Troubleshooting](#troubleshooting) ·
+[AI usage](#ai-usage)
 
 ---
 
@@ -67,7 +68,7 @@ Every line of the brief, and where it lives in the code.
 |---|---|---|
 | Loading | Done | Pulsing skeleton for the full 5 seconds |
 | Empty | Done | "No notices yet" with an icon |
-| Error | Done | "Couldn't load notices" with a **Retry** button |
+| Error | Done | "Couldn't load notices" with **Retry**. Appears when the phone is offline, or when the debug switch is used |
 | Unread filter, nothing left | Done | "You're all caught up" |
 | Failed save | Done | Item returns to unread, snackbar with **Retry**, no raw error |
 
@@ -76,8 +77,9 @@ Every line of the brief, and where it lives in the code.
 | Requirement | Status | Notes |
 |---|---|---|
 | Unread obvious without colour alone | Done | Four cues, see [UX details](#ux-details) |
+| Tapping opens in place, marks read instantly, badge counts down at once | Done | |
 | Latest stable Flutter, Dart 3 | Done | |
-| `flutter_riverpod` with `riverpod_annotation` codegen | Done | `@riverpod` controller and providers |
+| `flutter_riverpod` with `riverpod_annotation` codegen | Done | `@riverpod` controllers and providers |
 | `go_router`, `dio`, `freezed` | Done | |
 | Folders per feature `data / domain / presentation` | Done | `lib/features/notices/` |
 | Screens never import the data layer | Done | Screens depend on `domain` and controllers only |
@@ -98,10 +100,10 @@ Every line of the brief, and where it lives in the code.
 
 | Deliverable | Status |
 |---|---|
-| Git repo with meaningful commits | Done, small commits with conventional prefixes |
+| Git repo with at least 3 meaningful commits | Done, many small commits with conventional prefixes |
 | `flutter analyze` clean, code formatted | Done |
-| README with run steps, decisions, cuts, next steps | This file |
-| AI usage log | [`prompts.md`](prompts.md) |
+| README: how to run, key decisions, what I cut, what I would do next | This file |
+| AI usage log, all prompts in a file | [`prompts.md`](prompts.md) |
 | Screenshots of every screen on one phone | [`screenshots/`](screenshots) |
 | 30-second screen recording | Linked above |
 
@@ -109,7 +111,7 @@ Every line of the brief, and where it lives in the code.
 
 ## Quick start
 
-Requires the latest stable Flutter (Dart 3).
+Requires the latest stable Flutter (Dart 3) and an Android phone or emulator.
 
 ```bash
 flutter pub get
@@ -126,7 +128,7 @@ dart format .
 Generated files (`*.g.dart`, `*.freezed.dart`) are committed, so the app also
 runs without the `build_runner` step.
 
-Tested on an Android phone. The project targets Android only.
+The project was tested on Android only.
 
 ---
 
@@ -136,21 +138,22 @@ Tested on an Android phone. The project targets Android only.
 |---|---|
 | Loading | Open the app. The skeleton shows for 5 seconds. |
 | Empty | Set `kMockReturnEmpty = true` in `data/mock/mock_config.dart`, then hot restart. |
-| Error | Run with the debug menu (below), choose **Fail next load**, then pull to refresh or reopen. |
+| Error | **Turn the phone's internet off** and open the app (the mock acts like a real server, so it cannot answer offline). Turn the internet back on and tap **Retry**. Or use the debug menu: **Fail next load**. |
 | Rollback | Debug menu → **Fail next save**, then tap an unread notice (or Mark all read). |
 | Caught up | Open the Unread filter and read everything. |
 | Reset read state | Clear the app's data in Android settings, or reinstall. |
 
 ### Debug menu
 
-The debug menu is **hidden by default** so the app looks clean. Show it with:
+The brief asks for a small debug switch that makes the next load or save fail
+once. It is **hidden by default** so the app looks clean. Show it with:
 
 ```bash
 flutter run --dart-define=DEBUG_MENU=true
 ```
 
-A bug icon appears in the app bar. Each option makes the **next** load or
-save fail **once**, then resets itself. It only exists in debug builds.
+A bug icon appears in the app bar. Each option makes the **next** call fail
+**once**, then resets itself. It only exists in debug builds.
 
 ### Change the delay
 
@@ -207,8 +210,8 @@ presentation  ───►  domain  ◄───  data
 - **Screens never import the data layer.** The UI only knows the
   `NoticeRepository` interface.
 - `main.dart` is the **composition root**. It builds the Dio client with the mock
-  adapter and overrides `noticeRepositoryProvider`. This is the only place that
-  knows about both sides.
+  adapter and overrides `noticeRepositoryProvider`. It is the only place that
+  knows both sides.
 - Replacing the mock with a real API means replacing one `HttpClientAdapter`.
   No UI change.
 
@@ -220,8 +223,9 @@ presentation  ───►  domain  ◄───  data
 | Routing | `go_router` | Brief, routes in one place |
 | Networking | `dio` + custom mock adapter | Errors are real `DioException`s |
 | Models | `freezed` | Immutable models and `copyWith` for rollback |
-| Storage | `shared_preferences` | Small set of read ids |
+| Storage | `shared_preferences` | Small set of read ids and the theme choice |
 | i18n | `easy_localization` | JSON per language, runtime switch |
+| Links | `url_launcher` | Attachment chip |
 
 ---
 
@@ -242,8 +246,8 @@ NoticesScreen ─ watches ─► NoticesController (AsyncNotifier)
 ```
 
 A notice counts as **read** if the server says so **or** the local store
-remembers it. That merge is what makes read state survive a restart, because the
-mock server keeps its flags only in memory.
+remembers it. That merge makes read state survive a restart, because the mock
+server keeps its flags only in memory.
 
 ### Optimistic update with rollback
 
@@ -268,6 +272,14 @@ tap ─► flip to read now ─► add id to pendingIds ─► save in backgroun
 A failed pull-to-refresh keeps the **old list** on screen. The error screen only
 shows when there is no data to show.
 
+### Offline behaviour
+
+The mock adapter checks that the phone can reach the internet
+(`requireInternet: true` in `main.dart`). With no connection it throws a Dio
+`connectionError`, exactly what a real network drop produces, so the error
+state and Retry behave like they would against a real server. Tests use the
+default `requireInternet: false`.
+
 ---
 
 ## Mock API contract
@@ -282,19 +294,25 @@ Served in-process by `MockNoticeAdapter`, which plugs into Dio like a real serve
 | `POST /notices/read-all` | `200 { updated: <count> }` | Marks all read |
 
 - Read flags are kept in memory, so the next `GET` returns the new state.
-- No random errors. Failures only happen when the debug switch is on.
-- A failure is thrown as a Dio `connectionError`, the same kind a real network
-  drop produces.
+- No random errors. Failures only happen offline or when the debug switch is on.
+- A failure is thrown as a Dio `connectionError`.
+- The `filter=unread` endpoint and `fetchNotices(unreadOnly: true)` exist and are
+  tested. The screen itself filters the list it already holds, so switching the
+  chip is instant and a notice opened in the Unread filter can stay open
+  (see [UX details](#ux-details)).
 
 ### Mock data
 
 `assets/mock/notices.json` has **12 notices** in English and Bangla across three
 categories: 6 unread, 6 read, 2 with a link.
 
-The brief's sample uses `published_at` as a time of day, but the design shows
-"2 h ago" and "Yesterday". So each notice stores `hours_ago`, and the mock API
-turns that into a real timestamp at startup. Relative times stay correct on any
-day.
+- The brief gives 5 starter notices. I wrote 12 of my own in the same style (the
+  brief asks for 12), reusing the same wording for several of the starter ones.
+  The ids and order differ from the brief's sample.
+- The brief's `published_at` is only a time of day, but the design shows
+  "2 h ago" and "Yesterday". So each notice stores `hours_ago`, and the mock API
+  turns that into a real timestamp at startup. Relative times stay correct on
+  any day.
 
 ---
 
@@ -310,6 +328,12 @@ day.
 | Tinted background | Extra, redundant cue |
 
 Read cards fade. Screen readers announce "New" before the title.
+
+### Opening a notice in the Unread filter
+
+A notice opened inside the Unread filter is marked read straight away and the
+badge counts down, but the card **stays open** so the student can read the full
+text. It leaves the list when it is collapsed.
 
 ### Motion
 
@@ -331,8 +355,8 @@ Calm and short, per the brief's mood. All durations (150 to 300 ms) live in
 ### Settings menu
 
 One menu (the sliders icon) holds **Language** (English, বাংলা) and **Theme**
-(System, Light, Dark). The theme choice is remembered across restarts. The app
-bar stays uncluttered and cannot overflow on narrow screens.
+(System, Light, Dark). The theme choice is remembered across restarts, so the
+app bar stays uncluttered.
 
 ### Layout safety
 
@@ -355,9 +379,8 @@ screens or large system fonts. Filter chips wrap onto a second line.
   a one-line restore.
 - **Palette.** I used the brief's suggested palette (`#0891B2`, `#E6F6FA`,
   `#0F2530`, `#E5484D`). All colours live in one `ThemeExtension`, so a brand
-  palette (for example 10 Minute School's) can be swapped by editing one file.
-  The dark palette is my own; the small accent text uses a darker teal to keep
-  contrast on a white background.
+  palette can be swapped by editing one file. The dark palette is my own; the
+  small accent text uses a darker teal to keep contrast on a white background.
 - **Material icons instead of the wireframe's emoji.** They scale and theme
   consistently.
 - **Riverpod retry disabled.** Riverpod 3 retries failed providers
@@ -365,6 +388,8 @@ screens or large system fonts. Filter chips wrap onto a second line.
   controller so Retry is immediate and predictable.
 - **Server or local.** Read state is the union of the server flag and the local
   store, which survives a restart.
+- **Filter on the client.** The list is filtered from state already in memory,
+  which keeps chip changes instant and lets an opened notice stay visible.
 - **No hard-coded user text.** Every string goes through typed key constants
   (`TKeys`), namespaced under `notices.`.
 - **Tests where logic lives.** The mock API and the read store are tested. The
@@ -385,8 +410,9 @@ flutter test
 | Mock adapter: failure | The debug switch fails once, then recovers |
 | Read store | Read ids survive a new store instance (a simulated restart) |
 
-Manual device checks: loading, empty, error, rollback with Retry, Mark all read,
-double tap, filters, language and theme switch, restart persistence.
+Checked by hand on a phone: loading, empty, error (offline and debug switch),
+Retry, rollback, Mark all read, double tap, filters, category chips, attachment
+link, language and theme switch, restart persistence.
 
 ---
 
@@ -400,8 +426,8 @@ This feature is built to be dropped into a larger app.
 3. Replace the values in `AppColors` and `AppTheme` with your design tokens.
 4. Merge the `notices.*` keys into your translation files. They are namespaced,
    so they will not clash.
-5. Remove or keep `DebugMenu`. It is already hidden unless
-   `--dart-define=DEBUG_MENU=true` is set.
+5. Remove or keep `DebugMenu`. It is hidden unless `--dart-define=DEBUG_MENU=true`
+   is set.
 
 ---
 
@@ -415,6 +441,8 @@ Said plainly, so nothing here surprises a reviewer:
 - **Android package id** is still the Flutter default (`com.example.notice_101`).
 - **Debug menu imports the data layer** (`MockFailures`). It lives in `core/`
   because it is debug tooling, not a screen, but it is a deliberate exception.
+- **The prompt log is a summary.** `prompts.md` lists each request in order, in
+  my own words, not a raw transcript.
 - Tested on Android only.
 
 ## With more time
@@ -434,16 +462,18 @@ Said plainly, so nothing here surprises a reviewer:
 |---|---|
 | `*.g.dart` or `*.freezed.dart` not found | `dart run build_runner build` |
 | `No supported devices` | Connect an Android phone or emulator, check `flutter devices` |
+| Error screen on every launch | The phone is offline, which is the intended behaviour. Reconnect and tap Retry. |
 | Every notice shows as read | Read state is saved on the device. Clear app data or reinstall. |
 | Debug bug icon is missing | Run with `--dart-define=DEBUG_MENU=true` |
 | Link chip does nothing | Needs a browser. Android 11+ is handled by the `queries` entry in the manifest. |
+| Manifest change has no effect | Do a full rebuild: `flutter clean`, then `flutter run` |
 
 ---
 
 ## AI usage
 
-I used Claude for planning, code and debugging. **Every prompt is listed in order
-in [`prompts.md`](prompts.md).**
+I used Claude for planning, code and debugging. Every request is listed in order
+in [`prompts.md`](prompts.md).
 
 I ran each step on a device, and fixed the errors it produced along the way
 (file name mismatches, a misplaced `pubspec` section, a misplaced file, a
