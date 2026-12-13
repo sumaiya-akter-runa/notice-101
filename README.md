@@ -25,21 +25,76 @@ A Flutter coding assessment project. Mock data only. No real API keys.
 
 ## Demo
 
-| Loading | Notices | Expanded |
-|---|---|---|
-| ![Loading](screenshots/01_loading.png) | ![List](screenshots/02_list.png) | ![Expanded](screenshots/03_expanded.png) |
-
-| Save failed (rollback) | Empty | Error |
-|---|---|---|
-| ![Rollback](screenshots/04_rollback.png) | ![Empty](screenshots/05_empty.png) | ![Error](screenshots/06_error.png) |
-
-| All caught up | Bangla | Dark mode |
-|---|---|---|
-| ![Caught up](screenshots/07_caught_up.png) | ![Bangla](screenshots/08_bangla.png) | ![Dark](screenshots/09_dark.png) |
-
-**30-second screen recording:** <DEMO_VIDEO_LINK>
+<!-- **30-second screen recording:** <DEMO_VIDEO_LINK> -->
 
 All screenshots were taken on one Android phone.
+
+### Core flow
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="screenshots/01_loading.png" width="250" alt="Loading"><br>
+      <b>1. Loading</b><br>
+      <sub>Skeleton placeholders while the mock API answers (5 s).</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="screenshots/02_list.png" width="250" alt="Notices"><br>
+      <b>2. Notices</b><br>
+      <sub>Unread: bold title, "New" badge, accent bar. Read ones fade back.</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="screenshots/03_expanded.png" width="250" alt="Opened in place"><br>
+      <b>3. Opened in place</b><br>
+      <sub>The card expands, is marked read at once, and the count drops. Notices with a link show an attachment chip.</sub>
+    </td>
+  </tr>
+</table>
+
+### States
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="screenshots/06_error.png" width="250" alt="Error"><br>
+      <b>6. Error</b><br>
+      <sub>Offline or a failed load, with a Retry action.</sub>
+    </td>
+    <td width="33%"></td>
+    <td width="33%"></td>
+  </tr>
+</table>
+
+### Filters, language, theme and settings
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="screenshots/07_caught_up.png" width="250" alt="All caught up"><br>
+      <b>7. All caught up</b><br>
+      <sub>The Unread filter shows a friendly view once everything is read.</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="screenshots/08_bangla.png" width="250" alt="Bangla"><br>
+      <b>8. Bangla</b><br>
+      <sub>Full Bangla localisation, including times and categories.</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="screenshots/09_dark.png" width="250" alt="Dark mode"><br>
+      <b>9. Dark mode</b><br>
+      <sub>Dark palette with the same layout and cues.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="screenshots/10_settings_menu.png" width="250" alt="Settings menu"><br>
+      <b>10. Settings menu</b><br>
+      <sub>Language (English, বাংলা) and theme (System, Light, Dark) in one menu.</sub>
+    </td>
+    <td width="33%"></td>
+    <td width="33%"></td>
+  </tr>
+</table>
 
 ---
 
@@ -302,6 +357,8 @@ categories: 6 unread, 6 read, 2 with a link.
   "2 h ago" and "Yesterday". So each notice stores `hours_ago`, and the mock API
   turns that into a real timestamp at startup. Relative times stay correct on
   any day.
+- The two attachment links point to public pages as stand-ins, since the data is
+  fictional.
 
 ---
 
@@ -342,8 +399,10 @@ switch off when the device has **reduce motion** turned on.
 - **Time labels:** "5 min ago", "2 h ago", "Yesterday", then the weekday, localised.
 - **Settings menu:** one menu (the sliders icon) holds Language (English, বাংলা)
   and Theme (System, Light, Dark). The theme choice is remembered.
+- **Filter chips:** they always start at the left edge, in every language, and
+  wrap to a second line on narrow screens.
 - **Layout safety:** empty, caught-up and error views scale down instead of
-  overflowing on small screens or large fonts. Filter chips wrap to a second line.
+  overflowing on small screens or large fonts.
 
 ---
 
