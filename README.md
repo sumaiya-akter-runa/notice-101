@@ -25,7 +25,7 @@ A Flutter coding assessment project. Mock data only. No real API keys.
 
 ## Demo
 
-<!-- **30-second screen recording:** <DEMO_VIDEO_LINK> -->
+**30-second screen recording:** <https://drive.google.com/drive/folders/1lOf1EBehOha4xDyNNwGsofGrn2SSreBI?usp=sharing>
 
 All screenshots were taken on one Android phone.
 
