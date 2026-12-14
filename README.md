@@ -59,17 +59,6 @@ All screenshots were taken on one Android phone.
   <sub>Offline or a failed load, with a Retry action.</sub>
 </p>
 
-<table width="100%">
-  <tr>
-    <td align="center" width="33%">
-      <img src="screenshots/06_error.png" width="250" alt="Error"><br>
-      <b>6. Error</b><br>
-      <sub>Offline or a failed load, with a Retry action.</sub>
-    </td>
-    <td width="33%"></td>
-    <td width="33%"></td>
-  </tr>
-</table>
 
 ### Filters, language, theme and settings
 
