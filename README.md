@@ -31,7 +31,7 @@ All screenshots were taken on one Android phone.
 
 ### Core flow
 
-<table>
+<table width="100%">
   <tr>
     <td align="center" width="33%">
       <img src="screenshots/01_loading.png" width="250" alt="Loading"><br>
@@ -53,7 +53,7 @@ All screenshots were taken on one Android phone.
 
 ### States
 
-<table>
+<table width="100%">
   <tr>
     <td align="center" width="33%">
       <img src="screenshots/06_error.png" width="250" alt="Error"><br>
@@ -67,7 +67,7 @@ All screenshots were taken on one Android phone.
 
 ### Filters, language, theme and settings
 
-<table>
+<table width="100%">
   <tr>
     <td align="center" width="33%">
       <img src="screenshots/07_caught_up.png" width="250" alt="All caught up"><br>
