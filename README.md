@@ -25,7 +25,7 @@ A Flutter coding assessment project. Mock data only. No real API keys.
 
 ## Demo
 
-**30-second screen recording:** <https://drive.google.com/drive/folders/1lOf1EBehOha4xDyNNwGsofGrn2SSreBI?usp=sharing>
+**30-second screen recording:** [Watch on Google Drive](https://drive.google.com/drive/folders/1lOf1EBehOha4xDyNNwGsofGrn2SSreBI?usp=sharing)
 
 All screenshots were taken on one Android phone.
 
@@ -59,7 +59,6 @@ All screenshots were taken on one Android phone.
   <sub>Offline or a failed load, with a Retry action.</sub>
 </p>
 
-
 ### Filters, language, theme and settings
 
 <table width="100%">
@@ -86,7 +85,11 @@ All screenshots were taken on one Android phone.
       <b>10. Settings menu</b><br>
       <sub>Language (English, বাংলা) and theme (System, Light, Dark) in one menu.</sub>
     </td>
-    <td width="33%"></td>
+    <td align="center" width="33%">
+      <img src="screenshots/11_category_filter.png" width="250" alt="Category filter"><br>
+      <b>11. Category filter</b><br>
+      <sub>Unread and a category chip combine, so only unread exam notices are shown.</sub>
+    </td>
     <td width="33%"></td>
   </tr>
 </table>
