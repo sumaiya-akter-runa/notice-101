@@ -56,7 +56,7 @@ All screenshots were taken on one Android phone.
 <table width="100%">
   <tr>
     <td align="center" width="33%">
-      <img src="assets/screenshots/04_rollback.png" width="250" alt="Rollback"><br>
+      <img src="assets/screenshots/12_unread_restored.png" width="250" alt="Rollback"><br>
       <b>4. Rollback</b><br>
       <sub>A failed save returns the notice to unread, with a snackbar and <b>Retry</b>.</sub>
     </td>
@@ -70,15 +70,6 @@ All screenshots were taken on one Android phone.
       <b>6. Error</b><br>
       <sub>Offline or a failed load, with a Retry action.</sub>
     </td>
-  </tr>
-  <tr>
-    <td align="center" width="33%">
-      <img src="assets/screenshots/12_unread_restored.png" width="250" alt="Unread restored"><br>
-      <b>12. Unread restored</b><br>
-      <sub>After the rollback, the notice is unread again and the count is correct.</sub>
-    </td>
-    <td width="33%"></td>
-    <td width="33%"></td>
   </tr>
 </table>
 
@@ -113,6 +104,15 @@ All screenshots were taken on one Android phone.
       <b>11. Category filter</b><br>
       <sub>Unread and a category chip combine, so only unread exam notices are shown.</sub>
     </td>
+    <td width="33%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="assets/screenshots/12_unread_restored.png" width="250" alt="Unread restored"><br>
+      <b>12. Unread restored</b><br>
+      <sub>After the rollback, the notice is unread again and the count is correct.</sub>
+    </td>
+    <td width="33%"></td>
     <td width="33%"></td>
   </tr>
 </table>
