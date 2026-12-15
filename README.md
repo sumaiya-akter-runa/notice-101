@@ -34,17 +34,17 @@ All screenshots were taken on one Android phone.
 <table width="100%">
   <tr>
     <td align="center" width="33%">
-      <img src="assets/screenshots/01_loading.png" width="250" alt="Loading"><br>
+      <img src="screenshots/01_loading.png" width="250" alt="Loading"><br>
       <b>1. Loading</b><br>
       <sub>Skeleton placeholders while the mock API answers (5 s).</sub>
     </td>
     <td align="center" width="33%">
-      <img src="assets/screenshots/02_list.png" width="250" alt="Notices"><br>
+      <img src="screenshots/02_list.png" width="250" alt="Notices"><br>
       <b>2. Notices</b><br>
       <sub>Unread: bold title, "New" badge, accent bar. Read ones fade back.</sub>
     </td>
     <td align="center" width="33%">
-      <img src="assets/screenshots/03_expanded.png" width="250" alt="Opened in place"><br>
+      <img src="screenshots/03_expanded.png" width="250" alt="Opened in place"><br>
       <b>3. Opened in place</b><br>
       <sub>The card expands, is marked read at once, and the count drops. Notices with a link show an attachment chip.</sub>
     </td>
@@ -53,40 +53,63 @@ All screenshots were taken on one Android phone.
 
 ### States
 
-<p align="left">
-  <img src="assets/screenshots/06_error.png" width="250" alt="Error"><br>
-  <b>6. Error</b><br>
-  <sub>Offline or a failed load, with a Retry action.</sub>
-</p>
+<table width="100%">
+  <tr>
+    <td align="center" width="33%">
+      <img src="screenshots/04_rollback.png" width="250" alt="Rollback"><br>
+      <b>4. Rollback</b><br>
+      <sub>A failed save returns the notice to unread, with a snackbar and <b>Retry</b>.</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="screenshots/05_empty.png" width="250" alt="Empty"><br>
+      <b>5. Empty</b><br>
+      <sub>"No notices yet" when the server returns nothing.</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="screenshots/06_error.png" width="250" alt="Error"><br>
+      <b>6. Error</b><br>
+      <sub>Offline or a failed load, with a Retry action.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="screenshots/12_unread_restored.png" width="250" alt="Unread restored"><br>
+      <b>12. Unread restored</b><br>
+      <sub>After the rollback, the notice is unread again and the count is correct.</sub>
+    </td>
+    <td width="33%"></td>
+    <td width="33%"></td>
+  </tr>
+</table>
 
 ### Filters, language, theme and settings
 
 <table width="100%">
   <tr>
     <td align="center" width="33%">
-      <img src="assets/screenshots/07_caught_up.png" width="250" alt="All caught up"><br>
+      <img src="screenshots/07_caught_up.png" width="250" alt="All caught up"><br>
       <b>7. All caught up</b><br>
       <sub>The Unread filter shows a friendly view once everything is read.</sub>
     </td>
     <td align="center" width="33%">
-      <img src="assets/screenshots/08_bangla.png" width="250" alt="Bangla"><br>
+      <img src="screenshots/08_bangla.png" width="250" alt="Bangla"><br>
       <b>8. Bangla</b><br>
       <sub>Full Bangla localisation, including times and categories.</sub>
     </td>
     <td align="center" width="33%">
-      <img src="assets/screenshots/09_dark.png" width="250" alt="Dark mode"><br>
+      <img src="screenshots/09_dark.png" width="250" alt="Dark mode"><br>
       <b>9. Dark mode</b><br>
       <sub>Dark palette with the same layout and cues.</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="33%">
-      <img src="assets/screenshots/10_settings_menu.png" width="250" alt="Settings menu"><br>
+      <img src="screenshots/10_settings_menu.png" width="250" alt="Settings menu"><br>
       <b>10. Settings menu</b><br>
       <sub>Language (English, বাংলা) and theme (System, Light, Dark) in one menu.</sub>
     </td>
     <td align="center" width="33%">
-      <img src="assets/screenshots/11_category_filter.png" width="250" alt="Category filter"><br>
+      <img src="screenshots/11_category_filter.png" width="250" alt="Category filter"><br>
       <b>11. Category filter</b><br>
       <sub>Unread and a category chip combine, so only unread exam notices are shown.</sub>
     </td>
@@ -176,7 +199,7 @@ fail **once**, then resets.
 | `flutter analyze` clean, code formatted | Run the commands below |
 | README | This file |
 | AI usage log | [`prompts.md`](prompts.md) |
-| Screenshots of every screen on one phone | [`assets/screenshots/`](screenshots) |
+| Screenshots of every screen on one phone | [`screenshots/`](screenshots) |
 | 30-second screen recording | Linked in [Demo](#demo) |
 
 ---
