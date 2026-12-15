@@ -105,7 +105,6 @@ All screenshots were taken on one Android phone.
       <sub>Unread and a category chip combine, so only unread exam notices are shown.</sub>
     </td>
     <td width="33%"></td>
-  </tr>
   <tr>
     <td align="center" width="33%">
       <img src="assets/screenshots/12_unread_restored.png" width="250" alt="Unread restored"><br>
