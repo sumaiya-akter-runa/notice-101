@@ -125,7 +125,7 @@ See every state in about a minute.
 
 ```bash
 flutter pub get
-flutter run --dart-define=DEBUG_MENU=true
+flutter run
 ```
 
 | To see | Do this |
@@ -137,9 +137,9 @@ flutter run --dart-define=DEBUG_MENU=true
 | All caught up | Open the **Unread** chip and read everything. |
 | Fresh data | Read state is saved on the device. Clear the app's data to get the unread notices back. |
 
-The bug icon only appears when the app is started with
-`--dart-define=DEBUG_MENU=true`. Each option makes the **next** load or save
-fail **once**, then resets.
+The bug icon is shown in debug builds (`flutter run`) and hidden in release
+builds. Each option makes the **next** load or save fail **once**, then resets.
+Hide it for clean screenshots with `--dart-define=DEBUG_MENU=false`.
 
 ---
 
@@ -450,7 +450,7 @@ switch off when the device has **reduce motion** turned on.
 - **No hard-coded user text.** Every string goes through typed key constants,
   namespaced under `notices.`.
 - **Debug tooling in `core/debug`.** The failure switch is development tooling,
-  kept outside the screens and hidden unless `DEBUG_MENU` is set.
+  kept outside the screens and shown only in debug builds.
 - **Tests where logic lives.** The mock API and the read store are tested. The UI
   was checked on a device.
 
@@ -478,7 +478,7 @@ flutter test
    (three methods of `NoticeRepository`).
 3. Replace the values in `AppColors` and `AppTheme` with your design tokens.
 4. Merge the `notices.*` translation keys. They are namespaced to avoid clashes.
-5. Remove `DebugMenu` or leave it hidden.
+5. Remove `DebugMenu`. It is already hidden in release builds.
 
 ---
 
@@ -506,7 +506,7 @@ flutter test
 | `No supported devices` | Connect an Android phone or emulator, check `flutter devices` |
 | Error screen on every launch | The phone is offline, which is intended. Reconnect and tap Retry. |
 | Every notice shows as read | Read state is saved on the device. Clear app data or reinstall. |
-| Bug icon is missing | Run with `--dart-define=DEBUG_MENU=true` |
+| Bug icon is missing | It only shows in debug builds. Use `flutter run`, and do not pass `--dart-define=DEBUG_MENU=false` |
 | Manifest change has no effect | `flutter clean`, then `flutter run` |
 
 ---
