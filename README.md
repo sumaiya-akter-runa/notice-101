@@ -18,7 +18,7 @@ A Flutter coding assessment project. Mock data only. No real API keys.
 [Architecture](#architecture) · [Data flow](#data-flow) ·
 [Mock API](#mock-api-contract) · [UX details](#ux-details) ·
 [Design decisions](#design-decisions) · [Testing](#testing) ·
-[Integration](#integrating-into-an-existing-app) · [Not done](#not-done) ·
+[Integration](#integrating-into-an-existing-app) · [What I cut](#what-i-cut) ·
 [Troubleshooting](#troubleshooting) · [AI usage](#ai-usage)
 
 ---
@@ -177,7 +177,7 @@ Hide it for clean screenshots with `--dart-define=DEBUG_MENU=false`.
 | Latest stable Flutter, Dart 3 | |
 | `flutter_riverpod` with `riverpod_annotation` codegen, `go_router`, `dio`, `freezed` | |
 | Folders per feature `data / domain / presentation` | `lib/features/notices/` |
-| Screens never import the data layer | Screens depend on `domain` and controllers only |
+| Screens never import the data layer | No file under `presentation/` imports `data/`. Screens use controllers and the `domain` interface |
 | English and Bangla with `easy_localization`, no hard-coded user text | Typed key constants (`TKeys`) |
 | Colours and spacing from the theme | `ThemeExtension`, `AppSpacing`, `AppRadius` |
 | Light and dark mode | Plus a manual System / Light / Dark switch |
@@ -189,7 +189,7 @@ Hide it for clean screenshots with `--dart-define=DEBUG_MENU=false`.
 |---|---|
 | Category filter chips | Done, combinable with Unread |
 | Attachment chip when a notice has a link | Done, opens in the browser |
-| Swipe to mark read or unread with undo | Not done, see [Not done](#not-done) |
+| Swipe to mark read or unread with undo | Cut, see [What I cut](#what-i-cut) |
 
 ### Deliverables
 
@@ -482,11 +482,10 @@ flutter test
 
 ---
 
-## Not done
+## What I cut
 
-- **Swipe to mark read or unread with undo** (bonus). I chose to finish the core
-  well first.
-- **Widget and golden tests.** Only the mock API and the read store are tested.
+- **Swipe to mark read or unread with undo** (optional bonus). I chose to finish
+  the core and the three required states well first.
 
 ### With more time
 
