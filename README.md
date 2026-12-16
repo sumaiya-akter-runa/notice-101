@@ -484,17 +484,15 @@ flutter test
 
 ## What I cut
 
-- **Swipe to mark read or unread with undo** (optional bonus). I chose to finish
-  the core and the three required states well first.
+- **Swipe to mark read or unread with undo:** This was an optional bonus feature. I prioritized completing and testing the core requirements first, especially optimistic updates, rollback handling, and the required loading, empty, and error states.
 
 ### With more time
 
-- Swipe actions with undo, using the same optimistic and rollback path
-- Widget tests for rollback, filters and double taps with a fake repository
-- A pagination-ready API contract
-- A screen reader pass on a device
-- A proper build flavor for the debug tools
-
+- Add swipe actions with undo using the same optimistic update and rollback logic.
+- Add widget tests for rollback, filters, and double-tap protection with a fake repository.
+- Introduce a pagination-ready API contract for handling larger notice lists.
+- Perform a screen reader accessibility review on a physical device.
+- Add a proper build flavor for development-only debug tools.
 ---
 
 ## Troubleshooting
